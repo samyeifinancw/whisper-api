@@ -1,5 +1,8 @@
 FROM python:3.10-slim
 
+# 安裝 Whisper 需要的系統套件
+RUN apt-get update && apt-get install -y ffmpeg && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY . /app
 
